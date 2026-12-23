@@ -15,9 +15,9 @@ export const ACHIEVEMENTS = [
     category: 'Applied AI/ML',
     date: 'Aug 2026 – Jan 2027',
     description:
-      'Developed an AI/ML application following structured requirements, model development, NLP workflows, API integration, testing, and documentation.',
-    proofLabel: 'Inspect Internship Work',
-    proofUrl: 'https://github.com/Adiveppa-git/AIML-Internship-1',
+      'Developed ScamShield AI using Python, Scikit-learn, NLP, FastAPI, React, and MongoDB following structured requirements, model development, API integration, testing, and documentation.',
+    proofLabel: 'Verify Repository',
+    proofUrl: 'https://github.com/Adiveppa-git/ScamShield-AI',
   },
   {
     id: 'end-to-end-biometrics',

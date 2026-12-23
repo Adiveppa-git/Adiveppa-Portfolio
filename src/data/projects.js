@@ -80,7 +80,7 @@ export const PROJECTS = [
     id: 'scamshield-ai',
     title: 'ScamShield AI',
     category: 'NLP & Security',
-    status: 'Platform',
+    status: 'Completed · SURE Trust',
     thumbnail: '/thumbnails/scamshield.svg',
     thumbnailAlt: 'ScamShield AI multi-channel phishing and malicious URL detection preview',
     summary:
