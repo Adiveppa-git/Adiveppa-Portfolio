@@ -1,0 +1,53 @@
+export const SKILL_CATEGORIES = [
+  {
+    id: 'programming',
+    title: 'Programming',
+    summary: 'Core programming and query languages for AI systems, backend logic, and web applications.',
+    accent: 'from-violet-500/20 to-blue-500/20',
+    items: ['Python', 'Java', 'JavaScript', 'PHP', 'SQL'],
+  },
+  {
+    id: 'ai-ml',
+    title: 'AI / ML',
+    summary: 'Applied machine learning, deep learning, computer vision, and natural language processing.',
+    accent: 'from-blue-500/20 to-cyan-500/20',
+    items: [
+      'Machine Learning',
+      'Deep Learning',
+      'NLP',
+      'Computer Vision',
+      'RAG',
+      'Scikit-learn',
+      'Multi-Agent Pipelines',
+    ],
+  },
+  {
+    id: 'frameworks',
+    title: 'Frameworks',
+    summary: 'Deep learning frameworks, asynchronous REST backends, and responsive frontend UI stacks.',
+    accent: 'from-cyan-500/20 to-violet-500/20',
+    items: [
+      'PyTorch',
+      'FastAPI',
+      'React.js',
+      'Tailwind CSS',
+      'Sentence Transformers',
+    ],
+  },
+  {
+    id: 'tools',
+    title: 'Tools & Databases',
+    summary: 'Computer vision libraries, relational & vector databases, testing, version control, and IoT.',
+    accent: 'from-violet-500/20 to-cyan-500/20',
+    items: [
+      'Git',
+      'GitHub',
+      'OpenCV',
+      'MongoDB',
+      'MySQL',
+      'ChromaDB',
+      'Pytest',
+      'ESP32',
+    ],
+  },
+]

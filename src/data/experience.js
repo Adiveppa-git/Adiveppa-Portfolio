@@ -1,0 +1,46 @@
+export const EXPERIENCES = [
+  {
+    id: 'infosys-springboard',
+    role: 'AI & ML Intern (Virtual)',
+    organization: 'Infosys Springboard, Virtual Internship 7.0',
+    period: 'Nov 2026 – Jan 2027',
+    status: 'Completed',
+    mode: 'Virtual Internship',
+    projectTitle: 'AI Project Intelligence & Risk Advisor',
+    repoUrl: 'https://github.com/Adiveppa-git/AI-Project-Intelligence-Risk-Advisor',
+    highlights: [
+      'Completed the AI Project Intelligence & Risk Advisor project, applying Python, RAG, semantic search, and multi-agent AI workflows.',
+      'Designed and implemented project features for document ingestion, project analysis, risk identification, automated documentation, and document-grounded question answering.',
+    ],
+    technologies: [
+      'Python',
+      'FastAPI',
+      'React',
+      'RAG',
+      'Sentence Transformers',
+      'ChromaDB',
+    ],
+  },
+  {
+    id: 'sure-trust',
+    role: 'AI & ML Intern',
+    organization: 'SURE Trust (AICTE Internship)',
+    period: 'Aug 2026 – Jan 2027',
+    status: 'Completed',
+    mode: 'AICTE Internship',
+    projectTitle: 'Applied AI/ML & NLP Application Development',
+    repoUrl: 'https://github.com/Adiveppa-git/AIML-Internship-1',
+    highlights: [
+      'Developed an AI/ML application as part of the internship, applying Python, machine learning, and natural language processing concepts.',
+      'Followed a structured development workflow covering requirements, model development, API integration, testing, and documentation.',
+    ],
+    technologies: [
+      'Python',
+      'Machine Learning',
+      'NLP',
+      'Scikit-learn',
+      'API Integration',
+      'Testing',
+    ],
+  },
+]
