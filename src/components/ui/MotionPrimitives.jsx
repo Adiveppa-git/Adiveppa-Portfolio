@@ -7,7 +7,7 @@ export function FadeIn({ children, delay = 0, y = 18, className = '' }) {
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.55, delay, ease: EASE_OUT }}
       className={className}
     >
@@ -21,7 +21,7 @@ export function StaggerContainer({ children, className = '', staggerDelay = 0.08
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 'some' }}
       variants={{
         hidden: {},
         visible: {

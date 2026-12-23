@@ -60,7 +60,7 @@ export function Contact() {
       <SectionHeader
         eyebrow="Contact"
         title="Let's Connect"
-        subtitle="Open to entry-level AI/ML Engineer roles, internships, and collaborative machine learning or computer vision projects."
+        subtitle="Open to AI/ML Engineer, Generative AI Developer, and Full-Stack Developer opportunities and collaborative software projects."
       />
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
@@ -114,7 +114,7 @@ export function Contact() {
                 </a>
                 <p className="flex items-center gap-2.5">
                   <MapPin className="h-4 w-4 text-violet-400" aria-hidden="true" />
-                  <span>{PROFILE.location}, India</span>
+                  <span>{PROFILE.location}</span>
                 </p>
               </div>
             </div>

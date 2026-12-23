@@ -1,4 +1,4 @@
-import { BadgeCheck, BookOpenCheck } from 'lucide-react'
+import { BadgeCheck, BookOpenCheck, ExternalLink } from 'lucide-react'
 import { CERTIFICATIONS } from '../../data/certifications'
 import { GlassCard } from '../ui/GlassCard'
 import { StaggerContainer, StaggerItem } from '../ui/MotionPrimitives'
@@ -40,6 +40,19 @@ export function Certifications() {
                 <p className="mt-3 text-sm leading-relaxed text-slate-400">
                   {cert.details}
                 </p>
+              </div>
+
+              <div className="border-t border-slate-800/80 pt-4">
+                <a
+                  href={cert.certificateUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${cert.title} certificate PDF`}
+                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3.5 text-xs font-medium whitespace-nowrap text-cyan-300 transition-colors hover:border-cyan-400/60 hover:bg-cyan-500/15 hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                >
+                  <span>View Certificate</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
               </div>
             </GlassCard>
           </StaggerItem>

@@ -3,31 +3,28 @@ export const PROFILE = {
   shortName: 'Adiveppa',
   monogram: 'AM',
   greeting: "Hi, I'm Adiveppa.",
-  headline: 'Aspiring AI/ML Engineer',
-  subheadline: 'Machine Learning · Deep Learning · Computer Vision · NLP & RAG',
+  headline: 'AI/ML & Full-Stack Developer',
+  subheadline: 'AI/ML & Full-Stack Developer | Generative AI | Python | React | FastAPI',
   heroDescription:
-    'Building intelligent AI applications across machine learning, deep learning, computer vision, and Retrieval-Augmented Generation (RAG) using Python and modern AI technologies.',
+    'Building intelligent applications by combining Machine Learning, Generative AI, and full-stack development. Experienced in developing scalable backend APIs, interactive web applications, and AI-powered solutions using Python and modern technologies.',
   location: 'Bengaluru, Karnataka, India',
-  availability: 'Open to AI/ML Roles',
+  availability: 'Open to Opportunities',
   email: 'Adiveppadm7@gmail.com',
   phone: '+91 9113882791',
   resumeUrl: '/Adiveppa_AIML_Resume.pdf',
   resumeFileName: 'Adiveppa_AIML_Resume.pdf',
-  profileImage: '/assets/profile.jpg',
-  profileImageWidth: 276,
-  profileImageHeight: 354,
-  profileImageAlt:
-    'Professional studio portrait of Adiveppa Dundappa Mamadapur wearing a dark navy suit and blue tie',
+  heroVideoUrl: '/videos/portpolio-walk.mp4',
+  heroVideoLabel: 'Professional walking portrait video of Adiveppa Dundappa Mamadapur',
   socials: {
     github: 'https://github.com/Adiveppa-git',
     linkedin: 'https://www.linkedin.com/in/adiveppadundappamamadapur/',
   },
   about: {
     eyebrow: 'About Me',
-    title: 'Engineering Practical Intelligence from Model to API',
+    title: 'Engineering Intelligent Systems from AI Models to Full-Stack Web',
     paragraphs: [
-      'I am a final-year Electronics and Communication Engineering student at Don Bosco Institute of Technology, Bengaluru (Expected 2027) and an AI & ML Intern seeking an entry-level AI/ML Engineer role.',
-      'My hands-on work bridges machine learning, deep learning, computer vision, and Retrieval-Augmented Generation (RAG) — building end-to-end systems covering biometric security, document-grounded multi-agent intelligence, cyber fraud detection, and FastAPI REST services.',
+      'I am a final-year Electronics and Communication Engineering student at Don Bosco Institute of Technology, Bengaluru (Expected 2027) and an AI & ML Intern focused on AI/ML Engineering, Generative AI Development, and Full-Stack Web Development.',
+      'My hands-on work connects artificial intelligence, Retrieval-Augmented Generation (RAG), and full-stack software engineering — building end-to-end applications spanning biometric computer vision, multi-agent document intelligence, cyber fraud detection, FastAPI services, and interactive React interfaces.',
     ],
     highlights: [
       {
@@ -43,7 +40,7 @@ export const PROFILE = {
       {
         label: 'Location',
         value: 'Bengaluru, Karnataka, India',
-        detail: 'Open to AI/ML Engineering Roles',
+        detail: 'Open to AI/ML, Generative AI & Full-Stack Roles',
       },
     ],
     focusAreas: [

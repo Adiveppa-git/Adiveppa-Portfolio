@@ -6,11 +6,12 @@ import { PROFILE } from '../../data/profile'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { ActionButton } from '../ui/ActionButton'
 
+const SECTION_IDS = NAV_LINKS.map((item) => item.id)
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const sectionIds = NAV_LINKS.map((item) => item.id)
-  const activeId = useActiveSection(sectionIds)
+  const { activeId, notifyNavClick } = useActiveSection(SECTION_IDS)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -28,16 +29,40 @@ export function Navbar() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [mobileOpen])
 
-  const handleNavClick = () => {
+  const scrollToSection = (e, id) => {
+    e.preventDefault()
+    notifyNavClick(id)
     setMobileOpen(false)
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    const behavior = prefersReducedMotion ? 'auto' : 'smooth'
+
+    if (id === 'home') {
+      window.history.pushState(null, '', '#home')
+      window.scrollTo({ top: 0, behavior })
+      return
+    }
+
+    const target = document.getElementById(id)
+    if (!target) return
+
+    const nav = document.querySelector('header nav')
+    const navHeight = nav ? nav.getBoundingClientRect().height : 72
+    const targetTop =
+      window.scrollY + target.getBoundingClientRect().top - (navHeight + 8)
+
+    window.history.pushState(null, '', `#${id}`)
+    window.scrollTo({ top: Math.max(0, targetTop), behavior })
   }
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
+      className={`fixed top-0 right-0 left-0 z-40 border-b backdrop-blur-md [transform:translateZ(0)] transition-colors duration-300 ${
         scrolled
-          ? 'border-b border-slate-800/70 bg-[#030712]/80 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-xl'
-          : 'border-b border-transparent bg-transparent'
+          ? 'border-slate-800/80 bg-[#030712]/90 shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
+          : 'border-transparent bg-[#030712]/65'
       }`}
     >
       <nav
@@ -46,7 +71,8 @@ export function Navbar() {
       >
         {/* Brand */}
         <a
-          href="#hero"
+          href="#home"
+          onClick={(e) => scrollToSection(e, 'home')}
           className="group flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 via-blue-600 to-cyan-500 font-display text-sm font-bold text-white shadow-[0_0_20px_-4px_rgba(59,130,246,0.7)] transition-transform duration-200 group-hover:scale-105">
@@ -68,8 +94,9 @@ export function Navbar() {
               <li key={link.id}>
                 <a
                   href={link.href}
+                  onClick={(e) => scrollToSection(e, link.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors duration-200 xl:px-3 xl:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 ${
+                  className={`relative rounded-lg px-2.5 py-2 text-[13px] font-medium whitespace-nowrap transition-colors duration-200 xl:px-3 xl:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 ${
                     isActive
                       ? 'text-cyan-300'
                       : 'text-slate-300 hover:bg-slate-800/50 hover:text-white'
@@ -138,7 +165,7 @@ export function Navbar() {
                   <a
                     key={link.id}
                     href={link.href}
-                    onClick={handleNavClick}
+                    onClick={(e) => scrollToSection(e, link.id)}
                     aria-current={isActive ? 'page' : undefined}
                     className={`rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
                       isActive
@@ -159,7 +186,7 @@ export function Navbar() {
                   variant="primary"
                   size="sm"
                   className="w-full"
-                  onClick={handleNavClick}
+                  onClick={() => setMobileOpen(false)}
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   <span>Download Resume</span>

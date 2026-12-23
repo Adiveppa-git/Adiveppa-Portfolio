@@ -26,7 +26,7 @@ export const EXPERIENCES = [
     role: 'AI & ML Intern',
     organization: 'SURE Trust (AICTE Internship)',
     period: 'Aug 2026 – Jan 2027',
-    status: 'Completed',
+    status: 'In Progress',
     mode: 'AICTE Internship',
     projectTitle: 'ScamShield AI — Multi-Channel Cyber Fraud Detection Platform',
     repoUrl: 'https://github.com/Adiveppa-git/ScamShield-AI',

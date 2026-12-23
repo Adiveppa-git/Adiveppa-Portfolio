@@ -15,10 +15,10 @@ import { Skills } from './components/sections/Skills'
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen overflow-x-clip bg-[#030712] text-slate-100">
+      <div className="min-h-screen bg-[#030712] text-slate-100">
         <SkipLink />
         <Navbar />
-        <main id="main-content">
+        <main id="main-content" className="overflow-x-clip">
           <Hero />
           <About />
           <Skills />

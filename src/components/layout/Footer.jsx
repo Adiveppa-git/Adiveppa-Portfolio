@@ -11,7 +11,7 @@ export function Footer() {
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div>
             <a
-              href="#hero"
+              href="#home"
               className="inline-flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-violet-600 via-blue-600 to-cyan-500 font-display text-xs font-bold text-white">
@@ -71,7 +71,7 @@ export function Footer() {
               <Linkedin className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
-              href="#hero"
+              href="#home"
               aria-label="Back to top"
               className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/70 text-slate-400 transition-colors hover:border-violet-400/40 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
             >

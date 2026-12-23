@@ -7,12 +7,108 @@ import {
   Layers,
   X,
 } from 'lucide-react'
-import { PROJECTS } from '../../data/projects'
+import { MINI_PROJECTS, PROJECTS } from '../../data/projects'
 import { ActionButton } from '../ui/ActionButton'
 import { GlassCard } from '../ui/GlassCard'
 import { GradientBadge } from '../ui/GradientBadge'
 import { SectionHeader } from '../ui/SectionHeader'
 import { SectionWrapper } from '../ui/SectionWrapper'
+
+const CARD_ACTION_BASE =
+  'inline-flex h-9 items-center justify-center gap-1 rounded-lg px-2.5 text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400'
+
+function ProjectCard({ project, index, onSelect }) {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: 0.45, delay: index * 0.06 }}
+      whileHover={{ y: -4 }}
+      className="h-full"
+    >
+      <GlassCard className="flex h-full flex-col justify-between gap-5 p-5 sm:p-6">
+        <div>
+          {/* Project Thumbnail */}
+          <div className="mb-5 overflow-hidden rounded-xl border border-slate-800/90 bg-[#050a18]">
+            <img
+              src={project.thumbnail}
+              alt={project.thumbnailAlt}
+              width={640}
+              height={360}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[16/9] w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </div>
+
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-400/25 bg-violet-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-violet-300">
+              <Layers className="h-3 w-3" aria-hidden="true" />
+              {project.category}
+            </span>
+            <span className="font-mono text-[11px] text-slate-400">
+              {project.status}
+            </span>
+          </div>
+
+          <h3 className="font-display text-xl font-bold leading-snug text-slate-100">
+            {project.title}
+          </h3>
+
+          <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
+            {project.summary}
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          <div className="flex flex-wrap gap-1.5">
+            {project.technologies.map((tech) => (
+              <GradientBadge key={tech}>{tech}</GradientBadge>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-800/80 pt-4">
+            <button
+              type="button"
+              onClick={() => onSelect(project)}
+              className={`${CARD_ACTION_BASE} border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 hover:border-cyan-400/60 hover:bg-cyan-500/15 hover:text-cyan-200`}
+            >
+              <FolderGit2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Project Details</span>
+            </button>
+
+            <div className="flex items-center gap-2">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${CARD_ACTION_BASE} bg-gradient-to-r from-violet-600 to-cyan-500 text-white hover:brightness-110`}
+                >
+                  <span>Live Demo</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              )}
+
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${project.title} repository on GitHub`}
+                className={`${CARD_ACTION_BASE} border border-slate-700/80 bg-slate-900/80 text-slate-200 hover:border-cyan-400/50 hover:text-white`}
+              >
+                <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>GitHub</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </GlassCard>
+    </motion.article>
+  )
+}
 
 export function Projects() {
   const [activeProject, setActiveProject] = useState(null)
@@ -31,103 +127,49 @@ export function Projects() {
       <SectionHeader
         eyebrow="Projects"
         title="Featured AI/ML & Full-Stack Projects"
-        subtitle="Four core engineering projects spanning full-stack AI systems, Retrieval-Augmented Generation (RAG), computer vision biometrics, and NLP cyber-fraud detection."
+        subtitle="Four core engineering projects spanning Retrieval-Augmented Generation (RAG), cyber fraud detection, computer vision biometrics, and full-stack ML systems."
       />
 
-      {/* Equal 2x2 Project Grid */}
+      {/* Main Projects Grid */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {PROJECTS.map((project, idx) => (
-          <motion.article
+          <ProjectCard
             key={project.id}
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.12 }}
-            transition={{ duration: 0.45, delay: idx * 0.06 }}
-            whileHover={{ y: -4 }}
-            className="h-full"
-          >
-            <GlassCard className="flex h-full flex-col justify-between gap-5 p-5 sm:p-6">
-              <div>
-                {/* Project Thumbnail */}
-                <div className="mb-5 overflow-hidden rounded-xl border border-slate-800/90 bg-[#050a18]">
-                  <img
-                    src={project.thumbnail}
-                    alt={project.thumbnailAlt}
-                    width={640}
-                    height={360}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-400/25 bg-violet-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-violet-300">
-                    <Layers className="h-3 w-3" aria-hidden="true" />
-                    {project.category}
-                  </span>
-                  <span className="font-mono text-[11px] text-slate-400">
-                    {project.status}
-                  </span>
-                </div>
-
-                <h3 className="font-display text-xl font-bold leading-snug text-slate-100">
-                  {project.title}
-                </h3>
-
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
-                  {project.summary}
-                </p>
-              </div>
-
-              <div className="space-y-4">
-                <div className="flex flex-wrap gap-1.5">
-                  {project.technologies.map((tech) => (
-                    <GradientBadge key={tech}>{tech}</GradientBadge>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-4">
-                  <button
-                    type="button"
-                    onClick={() => setActiveProject(project)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 transition-colors hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
-                  >
-                    <FolderGit2 className="h-4 w-4" aria-hidden="true" />
-                    <span>Project Details</span>
-                  </button>
-
-                  <div className="flex items-center gap-2">
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-cyan-500 px-3 py-1.5 text-xs font-medium text-white transition-all hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
-                      >
-                        <span>Live Demo</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-                    )}
-
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View ${project.title} repository on GitHub`}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
-                    >
-                      <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>GitHub</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </GlassCard>
-          </motion.article>
+            project={project}
+            index={idx}
+            onSelect={setActiveProject}
+          />
         ))}
       </div>
+
+      {/* Mini Projects Subsection */}
+      {MINI_PROJECTS.length > 0 && (
+        <div className="mt-14 border-t border-slate-800/70 pt-10">
+          <div className="mb-8 flex flex-col gap-2">
+            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-500/10 px-3 py-1 font-mono text-xs font-medium tracking-wider text-cyan-300 uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" aria-hidden="true" />
+              Mini Projects
+            </span>
+            <h3 className="font-display text-2xl font-bold tracking-tight text-slate-100">
+              Additional Engineering Mini Projects
+            </h3>
+            <p className="max-w-2xl text-sm leading-relaxed text-slate-400">
+              Focused full-stack and applied backend implementations built alongside core projects.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {MINI_PROJECTS.map((project, idx) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={idx}
+                onSelect={setActiveProject}
+              />
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Accessible Project Details Modal */}
       <AnimatePresence>
@@ -163,6 +205,12 @@ export function Projects() {
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/25 bg-cyan-500/10 px-3 py-1 font-mono text-xs text-cyan-300">
                   {activeProject.category} · {activeProject.status}
                 </span>
+
+                {activeProject.projectType && (
+                  <p className="mt-2 font-mono text-xs text-slate-400">
+                    Project Type: <span className="text-slate-200">{activeProject.projectType}</span>
+                  </p>
+                )}
 
                 <h3
                   id="project-modal-title"

@@ -5,7 +5,7 @@ export function SectionWrapper({ id, children, className = '' }) {
   return (
     <section
       id={id}
-      className={`relative scroll-mt-20 border-t border-slate-800/40 py-20 sm:py-24 lg:py-28 ${className}`}
+      className={`relative border-t border-slate-800/40 pt-3 pb-16 sm:pt-4 sm:pb-20 lg:pt-5 lg:pb-24 ${className}`}
     >
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">{children}</div>
     </section>

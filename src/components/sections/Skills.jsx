@@ -3,8 +3,10 @@ import { motion } from 'framer-motion'
 import {
   BrainCircuit,
   Code2,
+  Database,
   Layers,
-  Wrench,
+  ScanFace,
+  Sparkles,
 } from 'lucide-react'
 import { SKILL_CATEGORIES } from '../../data/skills'
 import { GlassCard } from '../ui/GlassCard'
@@ -15,9 +17,11 @@ import { SectionWrapper } from '../ui/SectionWrapper'
 
 const CATEGORY_ICONS = {
   programming: Code2,
-  'ai-ml': BrainCircuit,
-  frameworks: Layers,
-  tools: Wrench,
+  'ml-dl': BrainCircuit,
+  'computer-vision': ScanFace,
+  'nlp-genai': Sparkles,
+  'backend-frontend': Layers,
+  'databases-tools': Database,
 }
 
 export function Skills() {
@@ -33,8 +37,8 @@ export function Skills() {
     <SectionWrapper id="skills">
       <SectionHeader
         eyebrow="Technical Skills"
-        title="Core Stack Across AI/ML, Frameworks & Tools"
-        subtitle="Organized across programming languages, AI/ML disciplines, production frameworks, and engineering tools."
+        title="Core Stack Across AI, Vision & Full-Stack Systems"
+        subtitle="Filter by technical domain or select any skill badge to inspect tools across machine learning, computer vision, generative AI, and engineering."
       />
 
       {/* Interactive Category Filter */}
@@ -71,7 +75,7 @@ export function Skills() {
       </FadeIn>
 
       {/* Skill Cards Grid */}
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
         {visibleCategories.map((category, idx) => {
           const Icon = CATEGORY_ICONS[category.id] || Code2
           return (

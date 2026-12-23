@@ -1,5 +1,5 @@
 export const NAV_LINKS = [
-  { id: 'hero', label: 'Home', href: '#hero' },
+  { id: 'home', label: 'Home', href: '#home' },
   { id: 'about', label: 'About', href: '#about' },
   { id: 'skills', label: 'Skills', href: '#skills' },
   { id: 'experience', label: 'Experience', href: '#experience' },

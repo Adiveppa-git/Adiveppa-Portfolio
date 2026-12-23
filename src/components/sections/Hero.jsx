@@ -1,47 +1,30 @@
+import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import {
   ArrowRight,
-  Cpu,
-  Database,
-  Download,
+  FileText,
   Github,
   Linkedin,
   MapPin,
-  ScanEye,
 } from 'lucide-react'
 import { PROFILE } from '../../data/profile'
 import { ActionButton } from '../ui/ActionButton'
 
-const FLOATING_CHIPS = [
-  {
-    id: 'pytorch',
-    label: 'PyTorch · Scikit-learn',
-    icon: Cpu,
-    position: '-left-4 top-6 sm:-left-6 sm:top-8',
-    delay: 0,
-  },
-  {
-    id: 'cv',
-    label: 'OpenCV · YuNet · SFace',
-    icon: ScanEye,
-    position: '-right-3 top-1/2 -translate-y-1/2 sm:-right-5',
-    delay: 0.9,
-  },
-  {
-    id: 'rag',
-    label: 'RAG · FastAPI · ChromaDB',
-    icon: Database,
-    position: 'left-4 -bottom-4 sm:left-6',
-    delay: 1.6,
-  },
-]
-
 const EASE_OUT = [0.22, 1, 0.36, 1]
 
 export function Hero() {
+  const videoRef = useRef(null)
+
+  useEffect(() => {
+    const videoEl = videoRef.current
+    if (!videoEl) return
+    videoEl.muted = true
+    videoEl.play().catch(() => {})
+  }, [])
+
   return (
     <section
-      id="hero"
+      id="home"
       className="relative flex min-h-screen items-center overflow-hidden pt-24 pb-16 sm:pt-28 sm:pb-20"
     >
       {/* Animated gradient backdrop */}
@@ -55,9 +38,9 @@ export function Hero() {
         <div className="animate-gradient-drift absolute -bottom-32 left-1/3 h-[24rem] w-[24rem] rounded-full bg-blue-600/18 blur-[120px] [animation-delay:-12s]" />
       </div>
 
-      <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
+      <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
         {/* Left column: Intro, Heading, Supporting copy, CTAs, Socials */}
-        <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-7">
+        <div className="order-2 flex flex-col items-start justify-center lg:order-1 lg:col-span-6">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -114,11 +97,12 @@ export function Hero() {
             <ActionButton
               as="a"
               href={PROFILE.resumeUrl}
-              download={PROFILE.resumeFileName}
+              target="_blank"
+              rel="noopener noreferrer"
               variant="secondary"
             >
-              <Download className="h-4 w-4 text-cyan-400" aria-hidden="true" />
-              <span>Download Resume</span>
+              <FileText className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+              <span>View Resume</span>
             </ActionButton>
           </motion.div>
 
@@ -154,58 +138,25 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* Right column: Profile Image & Subtle Floating Technical Chips */}
+        {/* Right column: Full-body Centered Frameless Profile Video */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.65, delay: 0.18, ease: EASE_OUT }}
-          className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end"
+          className="order-1 flex w-full items-center justify-center overflow-hidden lg:order-2 lg:col-span-6 lg:-mt-6"
         >
-          <div className="relative w-full max-w-[276px] sm:max-w-[300px]">
-            {/* Ambient halo behind portrait frame */}
-            <div
-              className="pointer-events-none absolute -inset-4 rounded-[2.25rem] bg-gradient-to-tr from-violet-600/30 via-blue-500/20 to-cyan-400/30 blur-2xl"
-              aria-hidden="true"
-            />
-
-            {/* Premium rounded portrait frame with dark-navy inner bezel preserving original photo appearance */}
-            <div className="relative rounded-3xl bg-gradient-to-br from-violet-500/60 via-blue-500/40 to-cyan-400/60 p-[2px] shadow-[0_20px_60px_-15px_rgba(6,182,212,0.3)]">
-              <div className="rounded-[1.4rem] bg-[#070d1f] p-1.5">
-                <img
-                  src={PROFILE.profileImage}
-                  alt={PROFILE.profileImageAlt}
-                  width={PROFILE.profileImageWidth}
-                  height={PROFILE.profileImageHeight}
-                  loading="eager"
-                  decoding="async"
-                  fetchPriority="high"
-                  className="aspect-[276/354] w-full rounded-[1.05rem] object-cover object-top"
-                />
-              </div>
-            </div>
-
-            {/* Subtle floating technical elements */}
-            {FLOATING_CHIPS.map((chip) => {
-              const Icon = chip.icon
-              return (
-                <motion.div
-                  key={chip.id}
-                  animate={{ y: [0, -6, 0] }}
-                  transition={{
-                    duration: 4.5,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                    delay: chip.delay,
-                  }}
-                  className={`pointer-events-none absolute hidden items-center gap-2 rounded-xl border border-slate-700/70 bg-[#081023]/90 px-3 py-2 font-mono text-xs font-medium text-slate-200 shadow-lg backdrop-blur-md sm:flex ${chip.position}`}
-                  aria-hidden="true"
-                >
-                  <Icon className="h-3.5 w-3.5 text-cyan-400" />
-                  <span>{chip.label}</span>
-                </motion.div>
-              )
-            })}
-          </div>
+          <video
+            key={PROFILE.heroVideoUrl}
+            ref={videoRef}
+            src={PROFILE.heroVideoUrl}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label={PROFILE.heroVideoLabel}
+            className="hero-video-blend block h-[460px] max-h-[68vh] w-auto max-w-full object-contain object-center sm:h-[540px] sm:max-h-[72vh] lg:h-[min(78vh,680px)] lg:max-h-none xl:h-[min(82vh,740px)]"
+          />
         </motion.div>
       </div>
     </section>
